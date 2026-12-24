@@ -10,7 +10,7 @@ This package should be used if you want to store your project credentials or var
 
 ## Compatibility
 
-| Plugin    | Kirby 3 | Kirby 4 | Kirby 5 | Kirby 6 | PHP  |
+| Version    | Kirby 3 | Kirby 4 | Kirby 5 | Kirby 6 | PHP  |
 |-----------|:-------:|:-------:|:-------:|:-------:|------|
 | 6.x       |    ❌    |    ✅    |    ✅    |    ✅    | 8.4+ |
 | 5.2.x     |    ❌    |    ✅    |    ✅    |    ❌    | 8.3+ |
@@ -35,8 +35,8 @@ This package should be used if you want to store your project credentials or var
 
 Install the plugin version that matches your Kirby version:
 
-| Kirby | Plugin | Command                                       |
-|-------|--------|-----------------------------------------------|
+| Kirby | Version | Command                                       |
+|-------|---------|-----------------------------------------------|
 | 6.x   | 6.x    | `composer require beebmx/kirby-env`           |
 | 5.x   | 6.x    | `composer require beebmx/kirby-env`           |
 | 4.x   | 6.x    | `composer require beebmx/kirby-env`           |
@@ -75,16 +75,22 @@ BAZ=${FOO}
 
 ## Options
 
-When you create an instance of `\Beebmx\KirbyEnv` you need to load the environment with:
+When you create an instance of `\Beebmx\KirbyEnv` you need to load the environment with the path of the directory where your `.env` file is located:
 
 ```php
-\Beebmx\KirbyEnv::load();
+\Beebmx\KirbyEnv::load('main/path');
 ```
 
-If you require the immutability provided by `vlucas/phpdotenv`, just:
+If the variables already defined on your server should always win over the ones in your `.env` file, use:
 
 ```php
-\Beebmx\KirbyEnv::overload();
+\Beebmx\KirbyEnv::overload('main/path');
+```
+
+Both methods accept the name of the file as a second argument, `.env` by default:
+
+```php
+\Beebmx\KirbyEnv::load('main/path', '.env.staging');
 ```
 
 ## Example
