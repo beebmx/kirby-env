@@ -28,6 +28,10 @@ This package should be used if you want to store your project credentials or var
 > Kirby 3 has reached its end of life. Kirby 3 and several of its pinned dependencies have open security advisories,
 > and Composer blocks those packages by default, so installing on a Kirby 3 site fails until you allow it in your
 > project's `composer.json` with `"config": { "policy": { "advisories": { "block": false } } }`.
+>
+> Kirby 4 can be blocked too: Kirby 4.9.8 requires `phpmailer/phpmailer` 6.10.0, which has open security advisories.
+> If Composer can't install it, the same setting allows it. It turns off the block for every package of your project,
+> so update to Kirby 5 or 6 if you can.
 
 ## Installation
 
